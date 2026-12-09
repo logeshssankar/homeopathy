@@ -1,23 +1,23 @@
 const STEPS = [
   {
-    n: '01',
-    title: 'Detailed Case Taking',
-    text: 'A dedicated 45–60 minute consultation (in-clinic or video) exploring your physical symptoms, lifestyle, diet, sleep, and emotional stress patterns.',
+    n: "01",
+    title: "Detailed Case Taking",
+    text: "A dedicated 45–60 minute consultation (in-clinic or video) exploring your physical symptoms, lifestyle, diet, sleep, and emotional stress patterns.",
   },
   {
-    n: '02',
-    title: 'Constitutional Analysis',
-    text: 'Using classical repertorization and miasmatic evaluation, we identify the single constitutional remedy that resonates with your totality of symptoms.',
+    n: "02",
+    title: "Constitutional Analysis",
+    text: "Using classical repertorization and miasmatic evaluation, we identify the single constitutional remedy that resonates with your totality of symptoms.",
   },
   {
-    n: '03',
-    title: 'Personalized Dispensing',
-    text: 'Freshly medicated remedies are dispensed at our clinic pharmacy or couriered directly to your doorstep with clear dosage & wellness guidelines.',
+    n: "03",
+    title: "Personalized Dispensing",
+    text: "Freshly medicated remedies are dispensed at our clinic pharmacy or couriered directly to your doorstep with clear dosage & wellness guidelines.",
   },
   {
-    n: '04',
-    title: 'Tracked Follow-Ups',
-    text: 'Scheduled 3-to-4-week reviews monitor your healing progress, fine-tune potencies, and gently taper off medicines once full recovery is achieved.',
+    n: "04",
+    title: "Tracked Follow-Ups",
+    text: "Scheduled 3-to-4-week reviews monitor your healing progress, fine-tune potencies, and gently taper off medicines once full recovery is achieved.",
   },
 ];
 
@@ -29,8 +29,8 @@ export default function HowItWorks() {
           <span className="eyebrow eyebrow--white">Your Healing Roadmap</span>
           <h2 className="section-title">How Classical Homoeopathy Works</h2>
           <p className="section-lead">
-            A structured, transparent four-step clinical journey designed to uncover the root cause
-            and guide your steady recovery.
+            A structured, transparent four-step clinical journey designed to
+            uncover the root cause and guide your steady recovery.
           </p>
         </div>
 

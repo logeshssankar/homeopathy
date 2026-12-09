@@ -1,14 +1,14 @@
-import { useMemo, useState,useEffect } from 'react';
-import Icon, { ICON_PATHS } from './Icon.jsx';
-import TreatmentModal from './TreatmentModal.jsx';
-import { CATEGORIES, treatmentsData } from '../data/treatments.js';
+import { useMemo, useState, useEffect } from "react";
+import Icon, { ICON_PATHS } from "./Icon.jsx";
+import TreatmentModal from "./TreatmentModal.jsx";
+import { CATEGORIES, treatmentsData } from "../data/treatments.js";
 
 export default function Treatments({ onConsult }) {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [query, setQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
 
-    useEffect(() => {
+  useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
 
     const observer = new IntersectionObserver(
@@ -31,7 +31,8 @@ export default function Treatments({ onConsult }) {
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
     return treatmentsData.filter((item) => {
-      const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+      const matchesCategory =
+        activeCategory === "all" || item.category === activeCategory;
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -42,12 +43,12 @@ export default function Treatments({ onConsult }) {
     });
   }, [activeCategory, query]);
 
-  const tabClass = (active) => `tab${active ? ' tab--active' : ''}`;
+  const tabClass = (active) => `tab${active ? " tab--active" : ""}`;
 
   const handleConsult = (bookingValue) => {
     setSelected(null);
     onConsult(bookingValue);
-    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -57,8 +58,8 @@ export default function Treatments({ onConsult }) {
           <span className="eyebrow eyebrow--outline">Clinical Specialties</span>
           <h2 className="section-title">Conditions We Treat Holistically</h2>
           <p className="section-lead">
-            Filter by specialty or search your condition. Click any card to inspect symptoms
-            addressed and our homoeopathic healing protocol.
+            Filter by specialty or search your condition. Click any card to
+            inspect symptoms addressed and our homoeopathic healing protocol.
           </p>
         </div>
 
@@ -76,7 +77,11 @@ export default function Treatments({ onConsult }) {
           </div>
 
           <div className="tabs reveal">
-            <button type="button" className={tabClass(activeCategory === 'all')} onClick={() => setActiveCategory('all')}>
+            <button
+              type="button"
+              className={tabClass(activeCategory === "all")}
+              onClick={() => setActiveCategory("all")}
+            >
               All Conditions
             </button>
             {CATEGORIES.map((c) => (
@@ -102,7 +107,7 @@ export default function Treatments({ onConsult }) {
                 tabIndex={0}
                 onClick={() => setSelected(item)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelected(item);
                   }
@@ -124,8 +129,8 @@ export default function Treatments({ onConsult }) {
           <div className="empty reveal">
             <p className="empty__title">No matching condition found</p>
             <p className="empty__text">
-              We treat over 120+ acute and chronic conditions. Book a direct consultation to discuss
-              your symptoms.
+              We treat over 120+ acute and chronic conditions. Book a direct
+              consultation to discuss your symptoms.
             </p>
             <a href="#booking" className="btn btn--primary">
               Consult Dr. Nisha
@@ -134,7 +139,11 @@ export default function Treatments({ onConsult }) {
         )}
       </div>
 
-      <TreatmentModal item={selected} onClose={() => setSelected(null)} onConsult={handleConsult} />
+      <TreatmentModal
+        item={selected}
+        onClose={() => setSelected(null)}
+        onConsult={handleConsult}
+      />
     </section>
   );
 }

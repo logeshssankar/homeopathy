@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import Icon, { ICON_PATHS } from './Icon.jsx';
+import { useEffect, useRef, useState } from "react";
+import Icon, { ICON_PATHS } from "./Icon.jsx";
 
 export default function FloatingChat() {
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const timer = useRef(null);
 
@@ -12,8 +12,8 @@ export default function FloatingChat() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!message.trim()) return;
-   
-    setMessage('');
+
+    setMessage("");
     setSent(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setSent(false), 4000);
@@ -31,15 +31,20 @@ export default function FloatingChat() {
                 <p className="chat__sub">Typically replies within 10 mins</p>
               </div>
             </div>
-            <button type="button" className="chat__close" aria-label="Close chat" onClick={() => setOpen(false)}>
+            <button
+              type="button"
+              className="chat__close"
+              aria-label="Close chat"
+              onClick={() => setOpen(false)}
+            >
               <Icon d={ICON_PATHS.close} size={20} />
             </button>
           </div>
 
           <div className="chat__body">
             <div className="chat__bubble">
-              Namaste! Have a question about a chronic condition, medicine courier, or booking a
-              consultation with Dr. Nisha?
+              Namaste! Have a question about a chronic condition, medicine
+              courier, or booking a consultation with Dr. Nisha?
             </div>
             <form className="chat__form" onSubmit={handleSubmit}>
               <input

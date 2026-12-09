@@ -1,16 +1,20 @@
-import Icon, { ICON_PATHS } from './Icon.jsx';
-import { useEffect } from 'react';
+import Icon, { ICON_PATHS } from "./Icon.jsx";
+import { useEffect } from "react";
+import slot_logo from "../images/clinic_logo.png";
 
 const METRICS = [
-  { icon: ICON_PATHS.clock, title: '15+ Years', sub: 'Clinical Experience' },
-  { icon: ICON_PATHS.users, title: '10,000+', sub: 'Patients Healed' },
-  { icon: ICON_PATHS.shield, title: '100% Natural', sub: '& Side-Effect Free' },
-  { icon: ICON_PATHS.video, title: 'Global Care', sub: 'Online & In-Clinic Visits' },
+  { icon: ICON_PATHS.clock, title: "10+ Years", sub: "Clinical Experience" },
+  { icon: ICON_PATHS.users, title: "10,000+", sub: "Patients Healed" },
+  { icon: ICON_PATHS.shield, title: "100% Natural", sub: "& Side-Effect Free" },
+  {
+    icon: ICON_PATHS.video,
+    title: "Global Care",
+    sub: "Online & In-Clinic Visits",
+  },
 ];
 
 export default function Hero() {
-
-    useEffect(() => {
+  useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
 
     const observer = new IntersectionObserver(
@@ -33,16 +37,37 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero__blob hero__blob--top reveal">
-        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          viewBox="0 0 400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <circle cx="240" cy="160" r="140" fill="#DAD7C5" />
-          <path d="M290 60C210 90 170 170 190 260C260 240 310 150 290 60Z" fill="#A3B18A" fillOpacity="0.45" />
-          <path d="M190 260C220 190 250 130 290 60" stroke="#667C45" strokeWidth="1.5" strokeOpacity="0.3" />
+          <path
+            d="M290 60C210 90 170 170 190 260C260 240 310 150 290 60Z"
+            fill="#A3B18A"
+            fillOpacity="0.45"
+          />
+          <path
+            d="M190 260C220 190 250 130 290 60"
+            stroke="#667C45"
+            strokeWidth="1.5"
+            strokeOpacity="0.3"
+          />
         </svg>
       </div>
       <div className="hero__blob hero__blob--bottom reveal">
-        <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          viewBox="0 0 320 320"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <circle cx="130" cy="190" r="115" fill="#DAD7C5" />
-          <path d="M60 220C110 150 180 140 240 180C200 240 120 260 60 220Z" fill="#A3B18A" fillOpacity="0.4" />
+          <path
+            d="M60 220C110 150 180 140 240 180C200 240 120 260 60 220Z"
+            fill="#A3B18A"
+            fillOpacity="0.4"
+          />
         </svg>
       </div>
 
@@ -59,9 +84,10 @@ export default function Hero() {
             </h1>
 
             <p className="hero__lead">
-              Experience personalized, side-effect-free holistic care tailored to your unique
-              physical, emotional, and constitutional blueprint—restoring natural vitality from
-              within rather than merely suppressing symptoms.
+              Experience personalized, side-effect-free holistic care tailored
+              to your unique physical, emotional, and constitutional
+              blueprint—restoring natural vitality from within rather than
+              merely suppressing symptoms.
             </p>
 
             <div className="hero__actions">
@@ -83,11 +109,13 @@ export default function Hero() {
                   <span />
                   <span />
                 </div>
-                <span className="hero-card__motto">Similia Similibus Curentur</span>
+                <span className="hero-card__motto">
+                  Similia Similibus Curentur
+                </span>
               </div>
 
               <div className="hero-card__art reveal">
-                <svg className="float" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* <svg className="float" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M50 230V130C50 69.2487 99.2487 20 160 20C220.751 20 270 69.2487 270 130V230H50Z" fill="#DAD7C5" fillOpacity="0.55" />
                   <path d="M95 195C78 155 82 110 112 75" stroke="#667C45" strokeWidth="2.5" strokeLinecap="round" />
                   <path d="M95 155C75 148 65 132 72 118C88 122 96 138 95 155Z" fill="#A3B18A" />
@@ -109,13 +137,16 @@ export default function Hero() {
                   <circle cx="161" cy="189" r="4" fill="#DAD7C5" />
                   <circle cx="171" cy="189" r="4" fill="#A3B18A" />
                   <line x1="35" y1="230" x2="285" y2="230" stroke="#667C45" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
+                </svg> */}
+                <img src={slot_logo} alt="logo" className="float" />
               </div>
 
               <div className="next-slot reveal">
                 <div>
                   <p className="next-slot__label">Next Available Slot</p>
-                  <p className="next-slot__value">Today, 5:30 PM • Clinic & Video</p>
+                  <p className="next-slot__value">
+                    Today, 5:30 PM • Clinic & Video
+                  </p>
                 </div>
                 <a href="#booking" className="next-slot__btn">
                   Reserve
